@@ -1,0 +1,3 @@
+# Prometheus integration notes
+
+Install a compatible Prometheus stack (for example kube-prometheus-stack) into namespace `monitoring`, then confirm the service DNS used by `analysis/analysis-template.yaml` matches the installed release. The included demo app exposes `/metrics`, but the sample `http_requests_total` query requires a scrape/exporter/instrumentation path that emits request counters with `app` and `status` labels. Do not expect that query to return data until instrumentation and ServiceMonitor/scrape configuration are added and verified. Missing metrics must fail closed; never treat missing data as a healthy release.

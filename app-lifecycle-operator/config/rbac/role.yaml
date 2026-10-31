@@ -1,0 +1,21 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: app-lifecycle-operator
+  namespace: default
+rules:
+  - apiGroups: ["apps.platform.example.com"]
+    resources: ["managedapps"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps.platform.example.com"]
+    resources: ["managedapps/status"]
+    verbs: ["get", "update", "patch"]
+  - apiGroups: ["apps.platform.example.com"]
+    resources: ["managedapps/finalizers"]
+    verbs: ["update"]
+  - apiGroups: ["apps"]
+    resources: ["deployments"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["services"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]

@@ -1,0 +1,1 @@
+Kubebuilder normally generates cmd/main.go. See README for scaffolding/generation commands; this starter includes API and reconciler source.

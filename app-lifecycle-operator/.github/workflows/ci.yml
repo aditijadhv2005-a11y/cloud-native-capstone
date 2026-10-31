@@ -1,0 +1,20 @@
+name: operator-ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version-file: app-lifecycle-operator/go.mod, cache: true, cache-dependency-path: app-lifecycle-operator/go.sum}
+      - working-directory: app-lifecycle-operator
+        run: test -z "$(gofmt -l api internal cmd)"
+      - working-directory: app-lifecycle-operator
+        run: go test ./...
+      - working-directory: app-lifecycle-operator
+        run: go vet ./...

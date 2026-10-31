@@ -1,0 +1,1 @@
+See root README; add a GitHub Actions workflow to run gofmt, go vet, go test, controller-gen, and image scan after module paths and generated manifests are finalized.

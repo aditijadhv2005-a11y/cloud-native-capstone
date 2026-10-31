@@ -1,0 +1,13 @@
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata: {name: demo-vsvc, namespace: demo}
+spec:
+  hosts: [demo.demo.svc.cluster.local]
+  gateways: [mesh]
+  http:
+    - name: primary
+      route:
+        - destination: {host: demo-stable, port: {number: 80}}
+          weight: 100
+        - destination: {host: demo-canary, port: {number: 80}}
+          weight: 0

@@ -1,0 +1,9 @@
+apiVersion: apps.platform.example.com/v1alpha1
+kind: ManagedApp
+metadata:
+  name: hello-managed
+  namespace: default
+spec:
+  image: hashicorp/http-echo:1.0.0
+  replicas: 2
+  port: 5678
